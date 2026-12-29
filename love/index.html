@@ -14,14 +14,14 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#3d0718 0%,#1a040c 50%,var(--bg) 100%);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
 canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#stats{position:fixed;top:max(16px,env(safe-area-inset-top));left:16px;z-index:2;pointer-events:none;display:grid;gap:2px;padding:12px 16px;border-radius:14px;background:rgba(20,3,10,.45);border:1px solid rgba(255,170,190,.16);backdrop-filter:blur(6px)}
+#stats{position:fixed;top:max(18px,env(safe-area-inset-top));left:18px;z-index:2;pointer-events:none;display:grid;gap:5px;padding:13px 17px;border-radius:17px;background:linear-gradient(145deg,rgba(48,7,22,.62),rgba(13,2,8,.38));border:1px solid rgba(255,190,205,.22);box-shadow:0 12px 40px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(12px)}
 #stats div{display:flex;align-items:baseline;gap:8px}
 #stats b{font:600 22px/1.15 Manrope,sans-serif;min-width:4.2ch;text-align:right;color:var(--ink);text-shadow:0 0 14px rgba(255,77,109,.6)}
 #stats span{font-size:13px;color:var(--soft)}
-#cap{position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;z-index:2}
-#cap b{display:block;color:#fff0f4;text-shadow:0 0 20px rgba(255,90,130,.8),0 2px 14px #000;font:italic 600 clamp(30px,5vw,52px)/1.1 'Cormorant Garamond',Georgia,serif}
-#cap span{font-size:12px;color:var(--soft);letter-spacing:.12em}
-#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:14px;z-index:3;pointer-events:none;transition:opacity .8s}
+#cap{position:fixed;left:0;right:0;bottom:max(30px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;z-index:2;padding:0 14px}
+#cap b{display:block;color:#fff5f7;text-shadow:0 0 9px rgba(255,150,175,.85),0 0 28px rgba(255,60,105,.55),0 3px 18px #000;font:italic 600 clamp(34px,6vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.015em}
+#cap span{display:block;margin-top:8px;font-size:10px;color:#d99aaa;letter-spacing:.34em;text-transform:uppercase}
+#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#ffd4df;font:italic 600 clamp(18px,3vw,25px) 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;text-shadow:0 0 20px #ff4d75;z-index:3;pointer-events:none;transition:opacity 1.8s ease}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
@@ -51,14 +51,14 @@ const heart = new THREE.Group();
 scene.add(heart);
 
 const phraseCanvas = document.createElement('canvas');
-phraseCanvas.width=768; phraseCanvas.height=180;
+phraseCanvas.width=1024; phraseCanvas.height=240;
 const cg=phraseCanvas.getContext('2d');
-cg.clearRect(0,0,768,180);
-cg.font="italic 600 100px 'Cormorant Garamond', Georgia, serif";
-cg.textAlign='center'; cg.textBaseline='middle';
-cg.shadowColor='#ff4d75'; cg.shadowBlur=22;
-cg.fillStyle='#fff0f4'; cg.fillText(PHRASE,384,90);
-cg.shadowBlur=0; cg.fillText(PHRASE,384,90);
+cg.clearRect(0,0,1024,240);
+cg.font="italic 600 112px 'Cormorant Garamond', Georgia, serif";
+cg.textAlign='center'; cg.textBaseline='middle'; cg.lineJoin='round';
+cg.shadowColor='#ff557d'; cg.shadowBlur=28;
+const ink=cg.createLinearGradient(0,48,0,192); ink.addColorStop(0,'#ffffff'); ink.addColorStop(.48,'#ffe5ec'); ink.addColorStop(1,'#ff9fb8'); cg.fillStyle=ink; cg.strokeStyle='rgba(255,255,255,.45)'; cg.lineWidth=2; cg.strokeText(PHRASE,512,120); cg.fillText(PHRASE,512,120);
+cg.shadowBlur=0; cg.fillText(PHRASE,512,120);
 const phraseTexture=new THREE.CanvasTexture(phraseCanvas);
 phraseTexture.colorSpace=THREE.SRGBColorSpace;
 phraseTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();
@@ -66,7 +66,7 @@ const phraseMaterial=new THREE.SpriteMaterial({map:phraseTexture,transparent:tru
 
 const palette=[0xff4d6d,0xff8fab,0xffc2d1,0xffffff,0xff6b8a,0xffb3c1];
 const items=[];
-const COUNT=850;
+const COUNT=560;
 function heartInside(x,y){
  const a=x*x+y*y-1;
  return a*a*a-x*x*y*y*y<=0;
@@ -82,8 +82,8 @@ for(let i=0;i<COUNT;i++){
  const scatter=new THREE.Vector3((Math.random()-.5)*17,(Math.random()-.5)*12,(Math.random()-.5)*12);
  const hue=new THREE.Color(palette[Math.floor(Math.random()*palette.length)]);
  sprite.material.color.copy(hue);
- const s=.34+Math.random()*.12;
- sprite.scale.set(s*4.25,s,1);
+ const s=.245+Math.random()*.055;
+ sprite.scale.set(s*4.27,s,1);
  sprite.position.copy(scatter);
  heart.add(sprite);
  items.push({sprite,target,scatter,delay:Math.random()*2.2,phase:Math.random()*6.28});
@@ -109,13 +109,13 @@ halo.scale.set(8,8,1);halo.position.z=-2;scene.add(halo);
 const intro=document.getElementById('intro');
 const nW=document.getElementById('nW'),nL=document.getElementById('nL');
 const clock=new THREE.Clock();
-let mode='assemble',modeStart=clock.getElapsedTime(),rotY=0,drag=null,velocity=0;
+let mode='assemble',modeStart=0,rotY=0,drag=null,velocity=0;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function burst(now){
  mode='scatter';modeStart=now;
  for(const item of items){
   item.scatter.set((Math.random()-.5)*17,(Math.random()-.5)*12,(Math.random()-.5)*12);
-  item.delay=Math.random()*.5;
+  item.delay=Math.random()*.35;
  }
 }
 renderer.domElement.addEventListener('pointerdown',e=>{
@@ -144,13 +144,13 @@ function animate(){
  requestAnimationFrame(animate);
  const now=clock.getElapsedTime();
  const elapsed=now-modeStart;
- if(mode==='assemble'&&elapsed>8){mode='hold';modeStart=now;}
- if(mode==='hold'&&elapsed>13){burst(now);}
- if(mode==='scatter'&&elapsed>2.1){mode='assemble';modeStart=now;}
+ if(mode==='assemble'&&elapsed>10.1){mode='hold';modeStart=now;}
+ if(mode==='hold'&&elapsed>19){burst(now);}
+ if(mode==='scatter'&&elapsed>3.1){mode='assemble';modeStart=now;}
  let count=0;
  for(const item of items){
-  const local=THREE.MathUtils.clamp((elapsed-item.delay)/3.4,0,1);
-  const k=mode==='assemble'||mode==='hold'?ease(local):mode==='scatter'?ease(THREE.MathUtils.clamp((elapsed-item.delay)/1.5,0,1)):1;
+  const local=THREE.MathUtils.clamp((elapsed-item.delay)/5.7,0,1);
+  const k=mode==='assemble'||mode==='hold'?ease(local):mode==='scatter'?ease(THREE.MathUtils.clamp((elapsed-item.delay)/2.6,0,1)):1;
   const from=mode==='scatter'?item.target:item.scatter;
   const to=mode==='scatter'?item.scatter:item.target;
   item.sprite.position.lerpVectors(from,to,k);
@@ -172,7 +172,8 @@ function animate(){
  renderer.render(scene,camera);
 }
 Promise.all([document.fonts.ready]).catch(()=>{}).then(()=>{
- intro.style.opacity=0;
+ modeStart=clock.getElapsedTime();
+ setTimeout(()=>{intro.style.opacity=0;},700);
  animate();
 });
 </script>
