@@ -29,15 +29,25 @@ canvas:active{cursor:grabbing}
 <body>
 <div id="intro">Yurak so‘zlardan yig‘ilmoqda…</div>
 <aside id="stats">
-<div><b id="nW">0</b><span>words</span></div>
-<div><b id="nL">0</b><span>letters</span></div>
-<div><b id="nG">1</b><span>phrase</span></div>
+<div><b id="nW">100+</b><span>languages</span></div>
+<div><b id="nL">0</b><span>love words</span></div>
+<div><b id="nG">1</b><span>heart</span></div>
 </aside>
 <div id="cap"><b>Jannat gulim mohm</b><span>❤️</span></div>
 <script type="module">
 import * as THREE from 'three';
 
 const PHRASE = 'Jannat gulim mohm';
+const PHRASES = [
+'Jannat gulim mohm','My flower of paradise, my love','Mi flor del paraíso, mi amor','Ma fleur du paradis, mon amour','Meine Paradiesblume, meine Liebe','Il mio fiore del paradiso, amore mio','Minha flor do paraíso, meu amor','Mijn paradijsbloem, mijn liefste','Min paradisblomst, min elskling','Min paradisblomma, min älskling',
+'Minä taivaan kukkani, rakkaani','Min blomst fra paradis, min elskede','Min blomma från paradiset, min älskling','Mój kwiat raju, moja miłość','Můj květe ráje, má lásko','Môj kvet raja, moja láska','Moja rajska rožo, ljubezen moja','Moj cvijet raja, ljubavi moja','Мој цвете раја, љубави моја','Моето райско цвете, любов моя',
+'Floarea mea din rai, iubirea mea','Цветок моего рая, моя любовь','ჩემო სამოთხის ყვავილო, სიყვარულო','Իմ դրախտի ծաղիկ, իմ սեր','Cennet çiçeğim, aşkım','زهرة جنتي، حبي','گل بهشت من، عشق من','گل بهشتم، عشق من','د جنت ګله زما، زما مینه','मेरे स्वर्ग का फूल, मेरा प्यार',
+'என் சொர்க்கப் பூவே, என் காதலே','నా స్వర్గపు పువ్వు, నా ప్రేమ','ನನ್ನ ಸ್ವರ್ಗದ ಹೂವೇ, ನನ್ನ ಪ್ರೀತಿಯೇ','എന്റെ സ്വർഗ്ഗപുഷ്പമേ, എന്റെ പ്രണയമേ','আমার জান্নাতের ফুল, আমার ভালোবাসা','ਮੇਰੇ ਜੰਨਤ ਦੇ ਫੁੱਲ, ਮੇਰਾ ਪਿਆਰ','माझ्या स्वर्गातील फुला, माझ्या प्रेमा','내 천국의 꽃, 나의 사랑','天国の花よ、愛しい人','天堂之花，我的挚爱',
+'天堂之花，我的摯愛','Bông hoa thiên đường của tôi, tình yêu của tôi','Bulaklak ng paraiso ko, mahal ko','Bunga syurgaku, kasihku','Bunga surgaku, cintaku','ดอกไม้สวรรค์ของฉัน ที่รัก','Ang bulaklak ng aking paraiso, aking mahal','Mawar surgaku, cintaku','Min blomma från himlen, min kärlek','My flower from heaven, my love',
+'Fleur de mon paradis, mon amour','Flor do meu paraíso, meu amor','Fiore del mio paradiso, amore mio','Blume meines Paradieses, meine Liebe','Flor de mi cielo, mi amor','Flor de mi paraíso, mi vida','Fleur de mon ciel, mon amour','Fiore del paradiso, amore mio','Цветок моего рая, моя любовь','Моя райская квітка, моє кохання',
+'Кветка майго раю, мая любоў','Жәннат гүлім, жаным','Бейиш гүлүм, сүйүүм','Бейишимдин гүлү, сүйгөнүм','جەننەت گۈلۈم، سۆيگۈنۈم','جەننەت گۈلۈم، قەلبىم','جنت کا پھول، میری محبت','میرے جنت کا پھول، میری محبت','Lule e parajsës sime, dashuria ime','Mənim cənnət çiçəyim, sevgim',
+'Meu amor, flor do paraíso','Moj rajski cvijet, ljubavi moja','Mój kwiat z raju, kochanie','زهرة جنتي، حبيبي','मेरे स्वर्ग का फूल, मेरी मोहब्बत','මගේ දිව්‍ය මල, මගේ ආදරය','ყვავილი ჩემი სამოთხიდან, ჩემო სიყვარულო','Min blomma från himlen, min älskade','花園の花、私の愛','천국의 꽃, 나의 사랑'
+];
 const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(innerWidth,innerHeight);
@@ -50,43 +60,47 @@ camera.position.set(0,0,innerWidth<600?12:9.5);
 const heart = new THREE.Group();
 scene.add(heart);
 
-const phraseCanvas = document.createElement('canvas');
-phraseCanvas.width=1024; phraseCanvas.height=240;
-const cg=phraseCanvas.getContext('2d');
-cg.clearRect(0,0,1024,240);
-cg.font="italic 600 112px 'Cormorant Garamond', Georgia, serif";
-cg.textAlign='center'; cg.textBaseline='middle'; cg.lineJoin='round';
-cg.shadowColor='#ff557d'; cg.shadowBlur=28;
-const ink=cg.createLinearGradient(0,48,0,192); ink.addColorStop(0,'#ffffff'); ink.addColorStop(.48,'#ffe5ec'); ink.addColorStop(1,'#ff9fb8'); cg.fillStyle=ink; cg.strokeStyle='rgba(255,255,255,.45)'; cg.lineWidth=2; cg.strokeText(PHRASE,512,120); cg.fillText(PHRASE,512,120);
-cg.shadowBlur=0; cg.fillText(PHRASE,512,120);
-const phraseTexture=new THREE.CanvasTexture(phraseCanvas);
-phraseTexture.colorSpace=THREE.SRGBColorSpace;
-phraseTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-const phraseMaterial=new THREE.SpriteMaterial({map:phraseTexture,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
-
-const palette=[0xff4d6d,0xff8fab,0xffc2d1,0xffffff,0xff6b8a,0xffb3c1];
+const phraseMaterials = PHRASES.map((phrase) => {
+ const c=document.createElement('canvas'); c.width=1024; c.height=220;
+ const ctx=c.getContext('2d');
+ ctx.font="italic 600 78px 'Cormorant Garamond', Georgia, serif";
+ ctx.textAlign='center'; ctx.textBaseline='middle';
+ ctx.shadowColor='#ff557d'; ctx.shadowBlur=18;
+ const grad=ctx.createLinearGradient(0,30,0,190);
+ grad.addColorStop(0,'#ffffff'); grad.addColorStop(.5,'#ffe8ee'); grad.addColorStop(1,'#ff9fb8');
+ ctx.fillStyle=grad; ctx.strokeStyle='rgba(255,255,255,.28)'; ctx.lineWidth=1.2;
+ ctx.strokeText(phrase,512,110,970); ctx.fillText(phrase,512,110,970);
+ const tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace;
+ tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ return new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.NormalBlending});
+});
+const palette=[0xff6685,0xff9db3,0xffd2dc,0xffffff,0xff7897,0xffb5c5];
 const items=[];
-const COUNT=560;
-function heartInside(x,y){
- const a=x*x+y*y-1;
- return a*a*a-x*x*y*y*y<=0;
+const COUNT=1050;
+function heartPoint(t, radius=1) {
+ const x=16*Math.pow(Math.sin(t),3);
+ const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+ return new THREE.Vector3(x/17*2.7*radius, y/17*2.55*radius, (Math.random()-.5)*.55);
 }
 function randomHeartPoint(){
- let x,y;
- do{x=(Math.random()*2-1)*1.35;y=(Math.random()*2-1)*1.25;}while(!heartInside(x,y));
- return new THREE.Vector3(x*2.35,y*2.25,(Math.random()-.5)*.85);
+ const t=Math.random()*Math.PI*2;
+ const r=Math.sqrt(Math.random())*.985;
+ return heartPoint(t,r);
 }
+// A clear outer contour, reinforced with words, plus a dense inner body.
 for(let i=0;i<COUNT;i++){
- const sprite=new THREE.Sprite(phraseMaterial.clone());
- const target=randomHeartPoint();
+ const material=phraseMaterials[i%phraseMaterials.length].clone();
+ const sprite=new THREE.Sprite(material);
+ const edge=i<260;
+ const target=edge?heartPoint((i/260)*Math.PI*2,.99):randomHeartPoint();
  const scatter=new THREE.Vector3((Math.random()-.5)*17,(Math.random()-.5)*12,(Math.random()-.5)*12);
  const hue=new THREE.Color(palette[Math.floor(Math.random()*palette.length)]);
  sprite.material.color.copy(hue);
- const s=.245+Math.random()*.055;
- sprite.scale.set(s*4.27,s,1);
+ const h=edge?.105:.085;
+ sprite.scale.set(h*4.35,h,1);
  sprite.position.copy(scatter);
  heart.add(sprite);
- items.push({sprite,target,scatter,delay:Math.random()*2.2,phase:Math.random()*6.28});
+ items.push({sprite,target,scatter,delay:Math.random()*2.4,phase:Math.random()*6.28});
 }
 const starsN=1100, starPositions=new Float32Array(starsN*3);
 for(let i=0;i<starsN;i++){
@@ -144,12 +158,12 @@ function animate(){
  requestAnimationFrame(animate);
  const now=clock.getElapsedTime();
  const elapsed=now-modeStart;
- if(mode==='assemble'&&elapsed>10.1){mode='hold';modeStart=now;}
+ if(mode==='assemble'&&elapsed>12.8){mode='hold';modeStart=now;}
  if(mode==='hold'&&elapsed>19){burst(now);}
  if(mode==='scatter'&&elapsed>3.1){mode='assemble';modeStart=now;}
  let count=0;
  for(const item of items){
-  const local=THREE.MathUtils.clamp((elapsed-item.delay)/5.7,0,1);
+  const local=THREE.MathUtils.clamp((elapsed-item.delay)/6.8,0,1);
   const k=mode==='assemble'||mode==='hold'?ease(local):mode==='scatter'?ease(THREE.MathUtils.clamp((elapsed-item.delay)/2.6,0,1)):1;
   const from=mode==='scatter'?item.target:item.scatter;
   const to=mode==='scatter'?item.scatter:item.target;
@@ -167,8 +181,8 @@ function animate(){
  halo.material.opacity=.48+Math.sin(now*1.7)*.16;
  halo.scale.setScalar(8+Math.sin(now*2)*.22);
  starMat.opacity=.48+Math.sin(now*.7)*.2;
- nW.textContent=(COUNT*3).toLocaleString();
- nL.textContent=(COUNT*PHRASE.replace(/\s/g,'').length).toLocaleString();
+ nW.textContent=PHRASES.length+'+';
+ nL.textContent=COUNT.toLocaleString();
  renderer.render(scene,camera);
 }
 Promise.all([document.fonts.ready]).catch(()=>{}).then(()=>{
