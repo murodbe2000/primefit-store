@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10030b">
+<title>Jannat gulim mohm ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0206;--ink:#ffe8ee;--soft:#e7a6b6;--pink:#ff4d6d}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#3d0718 0%,#1a040c 52%,var(--bg) 100%);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+canvas{position:fixed;inset:0;display:block}
+.message{position:fixed;z-index:2;left:0;right:0;bottom:max(9vh,42px);text-align:center;padding:0 18px;pointer-events:none}
+.message h1{margin:0;color:#fff0f4;font:italic 600 clamp(38px,7vw,76px)/1.02 'Cormorant Garamond',Georgia,serif;text-shadow:0 0 18px rgba(255,77,109,.9),0 0 48px rgba(255,30,90,.55);letter-spacing:.01em}
+.message p{margin:13px 0 0;color:#e7a6b6;font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.8}
+.glow{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 25%,rgba(5,0,3,.35) 100%)}
+@media(max-height:560px){.message{bottom:4vh}.message h1{font-size:clamp(30px,6vw,52px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div class="glow"></div>
+<div class="message"><h1>Jannat gulim mohm</h1><p>❤️</p></div>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+camera.position.set(0,0,10);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.setClearColor(0x000000,0);
+document.body.prepend(renderer.domElement);
+
+const heartGroup=new THREE.Group();scene.add(heartGroup);
+const points=[];
+for(let i=0;i<5200;i++){
+  const t=Math.random()*Math.PI*2;
+  const fill=Math.sqrt(Math.random());
+  const x=16*Math.pow(Math.sin(t),3);
+  const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  points.push(new THREE.Vector3(x*fill/7.2,y*fill/7.2,(Math.random()-.5)*.75));
+}
+const geo=new THREE.BufferGeometry().setFromPoints(points);
+const colors=new Float32Array(points.length*3);
+const sizes=new Float32Array(points.length);
+for(let i=0;i<points.length;i++){
+  const c=new THREE.Color().setHSL(.94+Math.random()*.045,.72,.55+Math.random()*.3);
+  colors.set([c.r,c.g,c.b],i*3);sizes[i]=.025+Math.random()*.045;
+}
+geo.setAttribute('color',new THREE.BufferAttribute(colors,3));
+geo.setAttribute('size',new THREE.BufferAttribute(sizes,1));
+const mat=new THREE.PointsMaterial({size:.045,vertexColors:true,transparent:true,opacity:.92,blending:THREE.AdditiveBlending,depthWrite:false});
+const heart=new THREE.Points(geo,mat);heartGroup.add(heart);
+
+const starCount=950,starPos=new Float32Array(starCount*3);
+for(let i=0;i<starCount;i++){
+  starPos[i*3]=(Math.random()-.5)*22;
+  starPos[i*3+1]=(Math.random()-.5)*15;
+  starPos[i*3+2]=-2-Math.random()*18;
+}
+const starGeo=new THREE.BufferGeometry();
+starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));
+const starMat=new THREE.PointsMaterial({color:0xffc2d1,size:.035,transparent:true,opacity:.72});
+scene.add(new THREE.Points(starGeo,starMat));
+
+const glowCanvas=document.createElement('canvas');glowCanvas.width=128;glowCanvas.height=128;
+const ctx=glowCanvas.getContext('2d');
+const grad=ctx.createRadialGradient(64,64,0,64,64,64);
+grad.addColorStop(0,'rgba(255,90,130,.8)');grad.addColorStop(.35,'rgba(220,20,70,.22)');grad.addColorStop(1,'rgba(120,0,30,0)');
+ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
+const glowTex=new THREE.CanvasTexture(glowCanvas);
+const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.8}));
+halo.scale.set(8,8,1);halo.position.z=-1;scene.add(halo);
+
+let pointerX=0,pointerY=0;
+addEventListener('pointermove',e=>{pointerX=(e.clientX/innerWidth-.5)*.5;pointerY=(e.clientY/innerHeight-.5)*.35;});
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;camera.position.z=innerWidth<600?12:10;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+});
+camera.position.z=innerWidth<600?12:10;
+const clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  heartGroup.rotation.y=Math.sin(t*.35)*.16+pointerX;
+  heartGroup.rotation.x=Math.sin(t*.28)*.08-pointerY;
+  const pulse=1+Math.sin(t*2.2)*.035;
+  heartGroup.scale.setScalar(pulse);
+  halo.material.opacity=.58+Math.sin(t*1.8)*.18;
+  halo.scale.setScalar(8+Math.sin(t*2.2)*.25);
+  starMat.opacity=.5+Math.sin(t*.7)*.18;
+  renderer.render(scene,camera);
+}
+animate();
+</script>
+</body>
+</html>
