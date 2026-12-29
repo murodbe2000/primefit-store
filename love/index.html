@@ -150,7 +150,7 @@ function animate(){
  let count=0;
  for(const item of items){
   const local=THREE.MathUtils.clamp((elapsed-item.delay)/3.4,0,1);
-  const k=mode==='assemble'||mode==='hold'?ease(local):mode==='scatter'?1-ease(THREE.MathUtils.clamp((elapsed-item.delay)/1.5,0,1)):1;
+  const k=mode==='assemble'||mode==='hold'?ease(local):mode==='scatter'?ease(THREE.MathUtils.clamp((elapsed-item.delay)/1.5,0,1)):1;
   const from=mode==='scatter'?item.target:item.scatter;
   const to=mode==='scatter'?item.scatter:item.target;
   item.sprite.position.lerpVectors(from,to,k);
